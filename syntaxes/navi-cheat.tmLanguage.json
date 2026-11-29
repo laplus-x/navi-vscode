@@ -107,7 +107,7 @@
     },
     "variable": {
       "name": "meta.variable.navi-cheat",
-      "comment": "A suggestion line. A trailing backslash continues it on the next line, as navi does.",
+      "comment": "A suggestion line. A trailing backslash continues it on the next line, as navi does. A blank, %, @, ; or # line ends it: navi reads those lines normally (and reports nothing; see the continuation-interrupted diagnostic).",
       "begin": "^(\\$)\\s*([^:]*?)\\s*(:)",
       "beginCaptures": {
         "1": {
@@ -120,7 +120,7 @@
           "name": "punctuation.separator.key-value.navi-cheat"
         }
       },
-      "end": "(?<![\\\\\\n])$",
+      "end": "(?<![\\\\\\n])$|^(?=[%@;#])",
       "patterns": [
         {
           "include": "#variable-options"
@@ -155,7 +155,7 @@
           "name": "punctuation.separator.options.navi-cheat"
         }
       },
-      "end": "(?<![\\\\\\n])$",
+      "end": "(?<![\\\\\\n])$|^(?=[%@;#])",
       "patterns": [
         {
           "name": "constant.other.option.navi-cheat",
@@ -229,27 +229,23 @@
       }
     },
     "placeholder": {
-      "patterns": [
-        {
-          "name": "constant.character.escape.navi-cheat",
-          "match": "\\\\<\\w[\\w-]*>"
+      "comment": "navi 2.24.0 VAR_REGEX is \\\\?<(\\w[\\w\\d\\-_]*)>. A leading backslash is not an escape: navi still substitutes the match, with the variable named \"<x\" (src/commands/core/actor.rs), so $ x: suggestions never apply.",
+      "name": "variable.other.placeholder.navi-cheat",
+      "match": "(\\\\)?(<)(\\w[\\w-]*)(>)",
+      "captures": {
+        "1": {
+          "name": "invalid.illegal.placeholder-escape.navi-cheat"
         },
-        {
-          "name": "variable.other.placeholder.navi-cheat",
-          "match": "(<)(\\w[\\w-]*)(>)",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.variable.begin.navi-cheat"
-            },
-            "2": {
-              "name": "variable.parameter.navi-cheat"
-            },
-            "3": {
-              "name": "punctuation.definition.variable.end.navi-cheat"
-            }
-          }
+        "2": {
+          "name": "punctuation.definition.variable.begin.navi-cheat"
+        },
+        "3": {
+          "name": "variable.parameter.navi-cheat"
+        },
+        "4": {
+          "name": "punctuation.definition.variable.end.navi-cheat"
         }
-      ]
+      }
     }
   }
 }

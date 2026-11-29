@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "local",
   "private": true,
+  "icon": "images/icon.png",
   "license": "UNLICENSED",
   "engines": {
     "vscode": "^1.146.0"
@@ -48,13 +49,13 @@
     "vscode:prepublish": "npm run compile",
     "test:unit": "node --test out/test/unit/",
     "test:grammar": "vscode-tmgrammar-test \"test/grammar/*.cheat\"",
-    "test:e2e": "vscode-test",
-    "test": "npm run compile && npm run test:unit && npm run test:grammar && npm run test:e2e",
+    "test:integration": "vscode-test",
+    "test": "npm run compile && npm run test:unit && npm run test:grammar && npm run test:integration",
     "package": "nlx @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "24",
     "@types/vscode": "~1.146.0",
     "@vscode/test-cli": "^0.0.15",
     "@vscode/test-electron": "^3.1.0",

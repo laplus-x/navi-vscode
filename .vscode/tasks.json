@@ -1,0 +1,20 @@
+// Same as the vscode-generator-code TypeScript template.
+// tsc 7 still prints the classic watch messages, so $tsc-watch (not $tsgo-watch) matches them.
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "watch",
+      "problemMatcher": "$tsc-watch",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "never"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Shell highlighting, placeholders inside quotes, and an unbalanced quote
+echo "<name>" && ls
+echo "unbalanced
+# still a description

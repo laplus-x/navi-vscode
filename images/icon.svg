@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#14407f"/>
+      <stop offset="1" stop-color="#050f26"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8af0ff" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#2fb6ff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#2fb6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#b4f6ff"/>
+      <stop offset="1" stop-color="#28b4f5"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#6fdcff" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="docfade"><rect x="0" y="170" width="256" height="86" fill="url(#fade)"/></mask>
+    <g id="wings">
+      <path d="M135,146 C140,102 160,66 194,44 C206,86 186,130 147,156 Z" fill="url(#wing)" stroke="#d6faff" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M142,146 C158,112 172,84 190,58" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M142,160 C170,150 198,154 218,172 C192,188 162,182 146,168 Z" fill="url(#wing)" stroke="#d6faff" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+
+  <!-- faint document with command lines, fades into the glow -->
+  <g mask="url(#docfade)" fill="none" stroke="#4fd2ff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82,182 H150 L176,208 V250 H82 Z" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M98,206 L108,213 L98,220" stroke-opacity=".9" stroke-width="4"/>
+    <path d="M116,222 H144" stroke-opacity=".9" stroke-width="4"/>
+    <path d="M98,236 H150" stroke-opacity=".6" stroke-width="4"/>
+  </g>
+
+  <g transform="translate(0,-14)">
+    <circle cx="128" cy="142" r="104" fill="url(#halo)"/>
+    <use href="#wings"/>
+    <use href="#wings" transform="translate(256,0) scale(-1,1)"/>
+    <circle cx="128" cy="150" r="46" fill="#8af0ff" fill-opacity=".35"/>
+    <circle cx="128" cy="150" r="32" fill="url(#orb)"/>
+    <ellipse cx="118" cy="152" rx="3" ry="4.5" fill="#0b3a66"/>
+    <ellipse cx="138" cy="152" rx="3" ry="4.5" fill="#0b3a66"/>
+    <!-- sparkles -->
+    <path d="M60,96 l3,9 9,3 -9,3 -3,9 -3,-9 -9,-3 9,-3 z" fill="#e9fcff"/>
+    <path d="M212,118 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2 z" fill="#e9fcff" fill-opacity=".9"/>
+  </g>
+</svg>

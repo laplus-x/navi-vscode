@@ -18,6 +18,19 @@ $ mapped: echo 'a b' \
 ;^^^^^^^^^^^^^^ meta.variable.navi-cheat meta.shell.navi-cheat
 ;               ^^^ punctuation.separator.options.navi-cheat
 ;                   ^^^^^^^ constant.other.option.navi-cheat
+$ interrupted: echo a \
+# a description ends the variable, as in navi
+; <- markup.heading.description.navi-cheat
+;^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.variable.navi-cheat
+$ in_options: ls --- --multi \
+% tags end it too
+; <- keyword.control.tags.navi-cheat
+;^^^^^^^^^^^^^^^^ - meta.variable.navi-cheat
+;^^^^^^^^^^^^^^^^ - meta.options.navi-cheat
+$ fenced: ls \
+```
+; <- meta.variable.navi-cheat
+;^^ - meta.fence.navi-cheat
 echo after
 ; <- meta.command.navi-cheat
 ;^^^^^^^^^ - meta.variable.navi-cheat
