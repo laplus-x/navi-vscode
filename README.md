@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/laplus-x/navi-vscode/main/images/icon.png" alt="Navi Cheatsheets icon" width="128" height="128">
+</p>
+
 # Navi Cheatsheets for VS Code
 
 在 VS Code 中編輯 [navi](https://github.com/denisidoro/navi) cheatsheet（`.cheat`、`.cheat.md`）的語言支援。
@@ -114,9 +118,10 @@ navi `>=2.24.0`。已比對 2.24.0、2.25.0-beta1 與尚未發行的 main 分支
 
 ## 授權
 
-尚未選定開源授權（`package.json` 為 `UNLICENSED`）。
-`test/fixtures/navi-2.24.0/` 是 navi 的檔案，依 Apache-2.0 授權。
-狀態見 [docs/public-access.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/public-access.md)。
+本專案依 [MIT License](https://github.com/laplus-x/navi-vscode/blob/main/LICENSE) 授權，下列例外。
+`src/parser.ts` 是 navi 的衍生作品，以及 `test/fixtures/navi-2.24.0/` 是 navi 的檔案，皆依 Apache-2.0 授權，不屬於 MIT 授權範圍。
+第三方內容見 [THIRD-PARTY-NOTICES.md](https://github.com/laplus-x/navi-vscode/blob/main/THIRD-PARTY-NOTICES.md)。
+公開準備狀態見 [docs/public-access.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/public-access.md)。
 
 ## 開發
 

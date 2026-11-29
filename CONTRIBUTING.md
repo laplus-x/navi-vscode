@@ -53,5 +53,5 @@ nr test
 
 ## 授權
 
-本專案尚未選定開源授權（見 [docs/known-issues.md](docs/known-issues.md)）。
-在授權確定前，提交的貢獻如何授權尚未決定。
+本專案依 [MIT License](LICENSE) 授權。提交貢獻即表示你同意該貢獻依同一個 MIT License 授權。
+本專案沒有 CLA。例外：對 `src/parser.ts`（navi 的 Apache-2.0 衍生作品）的貢獻依 Apache-2.0 提交。`test/fixtures/navi-2.24.0/` 是 navi 的 Apache-2.0 檔案，見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。

@@ -6,7 +6,7 @@
   "publisher": "local",
   "private": true,
   "icon": "images/icon.png",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.146.0"
   },
@@ -51,7 +51,7 @@
     "test:grammar": "vscode-tmgrammar-test \"test/grammar/*.cheat\"",
     "test:integration": "vscode-test",
     "test": "npm run compile && npm run test:unit && npm run test:grammar && npm run test:integration",
-    "package": "nlx @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license",
+    "package": "nlx @vscode/vsce package --no-dependencies --allow-missing-repository",
     "prepare": "husky",
     "changelog": "conventional-changelog -p conventionalcommits -i CHANGELOG.md -s",
     "commitlint": "commitlint --edit"

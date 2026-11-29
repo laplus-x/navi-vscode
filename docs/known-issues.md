@@ -32,9 +32,9 @@
 4. 支援的 VS Code 最低版本是否需要測試（1.146、1.147）。
 5. 發行流程：版本號規則、Git tag、何時移出「未發行」。
 6. navi main 發行正式版本後，`NAVI` 中 `main` 的名稱需更新。
-7. 授權：選定開源授權（公開前的阻擋項目）。見 [public-access.md](public-access.md)。
+7. 授權：已選定 MIT（版權持有人 Margo Chen，2026）。第三方聲明見 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)。
 8. 圖示是否在公開前更換。
 9. Git 歷史中的作者 email 是否公開。
 10. `.vscodeignore`、`.gitignore`、`package.json` 的 `repository` 是否修改。
 11. CI 的 Node 版本：專案未宣告（沒有 `engines.node` 或 `.nvmrc`），CI 採用本機驗證的 Node 26。
-12. `shellwords` crate 的授權與移植程式碼的標示方式。
+12. `shellwords` crate 為 MIT，聲明已記於 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)；`src/parser.ts` 已判定為 navi 的 Apache-2.0 衍生作品，檔頭已補 Apache-2.0 與修改聲明。

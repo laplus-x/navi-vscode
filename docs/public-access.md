@@ -18,7 +18,7 @@
 | CONTRIBUTING.md、SUPPORT.md、SECURITY.md | 完成 | |
 | Issue 表單、PR 範本 | 完成 | `.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` |
 | CI | 完成，未在 GitHub 執行 | `.github/workflows/ci.yml`；步驟已在本機執行 |
-| 授權 | **阻擋，需核准** | 見下方 |
+| 授權 | 已選定 MIT；第三方項目待查證 | 見下方 |
 | 圖示 | **需核准** | 見下方 |
 | Git 歷史中的個人資料 | **需核准** | 見下方 |
 | `.vscodeignore` | 未完成，需核准 | 見下方 |
@@ -26,12 +26,13 @@
 
 ## 阻擋項目與需要核准的風險
 
-### 1. 沒有開源授權（阻擋）
+### 1. 授權
 
-- `package.json`：`"license": "UNLICENSED"`、`"private": true`。存放庫沒有 `LICENSE` 檔。
-- 公開但沒有授權時，他人只能檢視，不能合法使用、修改或散布。
-- 需要維護者選定授權，並同步修改 `package.json` 的 `license`、加入 `LICENSE` 檔。
+- 已選定 MIT。`LICENSE` 的版權持有人為 Margo Chen，年份 2026，由維護者提供；維護者確認這份程式沒有雇主的所有權問題。
+- `package.json`：`"license": "MIT"`、`"private": true`。
 - `private: true` 只影響 npm 發佈，不影響 GitHub 公開；是否保留需決定。
+- 維護者判定 `src/parser.ts` 是 navi 的 Apache-2.0 衍生作品，該檔維持 Apache-2.0，不以 MIT 重新授權。見 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)。
+- `nr package` 已移除 `--skip-license`，`.vsix` 會附 `LICENSE`、`LICENSES/navi-Apache-2.0.txt` 與 `THIRD-PARTY-NOTICES.md`。尚未重新打包驗證。
 
 ### 2. 圖示的智慧財產權（需核准）
 
@@ -73,8 +74,8 @@ SECURITY.md
 | 內容 | 授權 | 狀態 |
 |---|---|---|
 | `test/fixtures/navi-2.24.0/*.cheat` | Apache-2.0（navi） | 未修改副本，附 `LICENSE`。navi 沒有 `NOTICE` 檔 |
-| `src/parser.ts` 的 `splitShellWords` | 移植自 Rust crate `shellwords` 1.1.0 的演算法 | 該 crate 的授權未在本次查證，需確認 |
-| `src/parser.ts` 的 `VAR_LINE` | 與 navi `VAR_LINE_REGEX` 相同的正規表示式 | Apache-2.0 來源，建議在授權決定時一併標示 |
+| `src/parser.ts` 的 `splitShellWords` | 移植自 Rust crate `shellwords` 1.1.0 的演算法 | 該 crate 為 MIT（Jimmy Cuadra），已在 notices 保留版權聲明（見 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)） |
+| `src/parser.ts` 的 `VAR_LINE` | 與 navi `VAR_LINE_REGEX` 相同的正規表示式 | Apache-2.0 來源，已在 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) 標示 |
 | devDependencies | MIT、ISC、Apache-2.0、BSD-3-Clause、BlueOak-1.0.0、Python-2.0 等 | 只用於開發；`.vsix` 以 `--no-dependencies` 打包，不含相依套件 |
 
 ## 機密與個人資料檢查

@@ -1,5 +1,10 @@
 // Static analysis of navi cheatsheets. No VS Code imports, so it can be unit tested in plain Node.
 //
+// This file is a derivative work of navi (https://github.com/denisidoro/navi), src/parser.rs at
+// v2.24.0, licensed under the Apache License, Version 2.0 (see LICENSES/navi-Apache-2.0.txt).
+// Changes: rewritten from Rust to TypeScript, with diagnostics and source offsets added.
+// Unlike the rest of this project (MIT), this file remains under Apache-2.0.
+//
 // The line loop mirrors `Parser::read_lines` (src/parser.rs) in every navi release from 2.24.0 on,
 // including its quirks:
 // - `#`, `%`, `@` and `;` lines are recognised even inside ``` fences; only `$` lines are not.
