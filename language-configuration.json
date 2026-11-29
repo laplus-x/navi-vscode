@@ -1,0 +1,30 @@
+{
+  // ";" is navi's metacomment. "#" is a cheat description, not a comment.
+  "comments": {
+    "lineComment": ";"
+  },
+  // "<" and ">" are deliberately absent: shell redirects would show as unbalanced brackets.
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] },
+    { "open": "`", "close": "`", "notIn": ["string", "comment"] }
+  ],
+  // Selecting a word and typing "<" wraps it into a <placeholder>.
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["<", ">"],
+    ["\"", "\""],
+    ["'", "'"],
+    ["`", "`"]
+  ]
+}

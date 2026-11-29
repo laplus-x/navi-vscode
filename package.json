@@ -1,0 +1,64 @@
+{
+  "name": "navi-cheat",
+  "displayName": "Navi Cheatsheets",
+  "description": "Syntax highlighting, folding and diagnostics for navi .cheat files.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:navi-cheat"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "navi-cheat",
+        "aliases": [
+          "Navi Cheatsheet",
+          "navi"
+        ],
+        "extensions": [
+          ".cheat"
+        ],
+        "filenamePatterns": [
+          "*.cheat.md"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "navi-cheat",
+        "scopeName": "source.navi-cheat",
+        "path": "./syntaxes/navi-cheat.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test:unit": "node --test out/test/unit/",
+    "test:grammar": "vscode-tmgrammar-test \"test/grammar/*.cheat\"",
+    "test:e2e": "vscode-test",
+    "test": "npm run compile && npm run test:unit && npm run test:grammar && npm run test:e2e",
+    "package": "nlx @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@types/vscode": "~1.146.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "typescript": "^7.0.2",
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}

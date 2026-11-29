@@ -1,0 +1,30 @@
+; A cheatsheet that navi reads completely. The extension must report nothing here.
+
+% git, code
+
+# Change branch
+git checkout <branch>
+
+$ branch: git branch | awk '{print $NF}'
+
+# Pick an image and remove it
+docker rmi <image_id> 2>/dev/null > "<log-file>"
+
+$ image_id: docker images --- --column 3 --header-lines 1 --delimiter '\s\s+'
+$ log-file: echo /dev/null
+
+% dirs, common
+
+$ pictures: echo "/my/pictures" --- --multi --expand --prevent-extra
+
+% wallpapers
+@ dirs, common
+
+# Multiline command with a continued variable
+echo foo
+true \
+   && echo <pictures> \
+   || echo no
+
+$ mapped: echo 'false true' \
+  | tr ' ' '\n' --- --map "grep -q t && echo 1 || echo 0"

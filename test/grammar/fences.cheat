@@ -1,0 +1,13 @@
+; SYNTAX TEST "source.navi-cheat" "markdown fences"
+```sh
+; <- meta.fence.navi-cheat punctuation.definition.fence.begin.navi-cheat
+;  ^^ entity.name.type.language.navi-cheat
+$ inside: a fence is a command
+; <- meta.fence.navi-cheat meta.command.navi-cheat
+;^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.variable.navi-cheat
+# navi still reads this as a description
+; <- meta.fence.navi-cheat markup.heading.description.navi-cheat
+```
+; <- meta.fence.navi-cheat punctuation.definition.fence.end.navi-cheat
+$ after: ls
+; <- meta.variable.navi-cheat

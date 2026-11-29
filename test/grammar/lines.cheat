@@ -1,0 +1,28 @@
+; SYNTAX TEST "source.navi-cheat" "line kinds"
+% git, code
+; <- keyword.control.tags.navi-cheat
+; ^^^^^^^^^ entity.name.section.navi-cheat
+;    ^ punctuation.separator.comma.navi-cheat
+@ dirs, common
+; <- keyword.control.import.navi-cheat
+; ^^^^ entity.name.section.navi-cheat
+; metacomment <x>
+; <- comment.line.semicolon.navi-cheat punctuation.definition.comment.navi-cheat
+; ^^^^^^^^^^^^^^^ comment.line.semicolon.navi-cheat
+;               ^^^ - variable.parameter.navi-cheat
+# Change branch <x>
+; <- markup.heading.description.navi-cheat punctuation.definition.heading.navi-cheat
+;^^^^^^^^^^^^^^^^^^ markup.heading.description.navi-cheat
+;               ^^^ - variable.parameter.navi-cheat
+git checkout <branch> 2>/dev/null > out
+;^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.command.navi-cheat meta.shell.navi-cheat
+;            ^ punctuation.definition.variable.begin.navi-cheat
+;             ^^^^^^ variable.parameter.navi-cheat
+;                   ^ punctuation.definition.variable.end.navi-cheat
+cat <log-file> \<escaped>
+;   ^^^^^^^^^^ variable.other.placeholder.navi-cheat
+;    ^^^^^^^^ variable.parameter.navi-cheat
+;              ^^^^^^^^^^ constant.character.escape.navi-cheat
+ # indented marker is a command
+;^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.command.navi-cheat
+;^ - markup.heading.description.navi-cheat

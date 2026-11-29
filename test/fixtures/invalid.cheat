@@ -1,0 +1,11 @@
+% broken
+
+# Unknown option is silently ignored by navi
+ls <dir>
+
+$ dir: ls --- --colum 3
+
+# Unclosed quote stops navi reading the file
+cat <file>
+
+$ file: ls --- --map "grep foo

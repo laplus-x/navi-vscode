@@ -1,0 +1,255 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Navi Cheatsheet",
+  "scopeName": "source.navi-cheat",
+  "comment": "Mirrors the line classification in navi 2.24.0 src/parser.rs: tags, dependency, comment, description, variable, fence, command. Markers count only in column 0.",
+  "patterns": [
+    {
+      "include": "#tags"
+    },
+    {
+      "include": "#dependency"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#description"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#fence"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#shell-dependency"
+    }
+  ],
+  "injections": {
+    "L:meta.shell.navi-cheat": {
+      "patterns": [
+        {
+          "include": "#placeholder"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "shell-dependency": {
+      "comment": "Never matches. vscode-textmate loads grammars only through patterns, not captures, so this makes it load source.shell for the captures below.",
+      "begin": "(?!)",
+      "end": "(?!)",
+      "patterns": [
+        {
+          "include": "source.shell"
+        }
+      ]
+    },
+    "tags": {
+      "name": "meta.tags.navi-cheat",
+      "match": "^(%)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.control.tags.navi-cheat"
+        },
+        "2": {
+          "name": "entity.name.section.navi-cheat",
+          "patterns": [
+            {
+              "include": "#tag-separator"
+            }
+          ]
+        }
+      }
+    },
+    "dependency": {
+      "name": "meta.dependency.navi-cheat",
+      "match": "^(@)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.control.import.navi-cheat"
+        },
+        "2": {
+          "name": "entity.name.section.navi-cheat",
+          "patterns": [
+            {
+              "include": "#tag-separator"
+            }
+          ]
+        }
+      }
+    },
+    "tag-separator": {
+      "name": "punctuation.separator.comma.navi-cheat",
+      "match": ","
+    },
+    "comment": {
+      "name": "comment.line.semicolon.navi-cheat",
+      "match": "^(;).*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.navi-cheat"
+        }
+      }
+    },
+    "description": {
+      "name": "markup.heading.description.navi-cheat",
+      "match": "^(#)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.heading.navi-cheat"
+        }
+      }
+    },
+    "variable": {
+      "name": "meta.variable.navi-cheat",
+      "comment": "A suggestion line. A trailing backslash continues it on the next line, as navi does.",
+      "begin": "^(\\$)\\s*([^:]*?)\\s*(:)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.variable.navi-cheat"
+        },
+        "2": {
+          "name": "variable.parameter.navi-cheat"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.navi-cheat"
+        }
+      },
+      "end": "(?<![\\\\\\n])$",
+      "patterns": [
+        {
+          "include": "#variable-options"
+        },
+        {
+          "include": "#variable-command"
+        }
+      ]
+    },
+    "variable-command": {
+      "comment": "Shell is tokenized inside the capture only, so an unbalanced quote cannot leak into later lines.",
+      "match": "(?:(?!---).)+",
+      "captures": {
+        "0": {
+          "name": "meta.shell.navi-cheat",
+          "patterns": [
+            {
+              "include": "#placeholder"
+            },
+            {
+              "include": "source.shell"
+            }
+          ]
+        }
+      }
+    },
+    "variable-options": {
+      "name": "meta.options.navi-cheat",
+      "begin": "---",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.options.navi-cheat"
+        }
+      },
+      "end": "(?<![\\\\\\n])$",
+      "patterns": [
+        {
+          "name": "constant.other.option.navi-cheat",
+          "match": "(?<=^|\\s)--[A-Za-z][\\w-]*"
+        },
+        {
+          "name": "string.quoted.double.navi-cheat",
+          "match": "\"(?:[^\"\\\\]|\\\\.)*\""
+        },
+        {
+          "name": "string.quoted.single.navi-cheat",
+          "match": "'[^']*'"
+        },
+        {
+          "name": "constant.numeric.navi-cheat",
+          "match": "(?<=\\s)\\+?\\d+(?=\\s|$)"
+        }
+      ]
+    },
+    "fence": {
+      "comment": "Inside a fence navi still reads %, @, ; and # lines; only $ lines become commands.",
+      "name": "meta.fence.navi-cheat",
+      "begin": "^(```)(.*)$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.fence.begin.navi-cheat"
+        },
+        "2": {
+          "name": "entity.name.type.language.navi-cheat"
+        }
+      },
+      "end": "^(```).*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.fence.end.navi-cheat"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#tags"
+        },
+        {
+          "include": "#dependency"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#description"
+        },
+        {
+          "include": "#command"
+        }
+      ]
+    },
+    "command": {
+      "name": "meta.command.navi-cheat",
+      "match": ".+",
+      "captures": {
+        "0": {
+          "name": "meta.shell.navi-cheat",
+          "patterns": [
+            {
+              "include": "#placeholder"
+            },
+            {
+              "include": "source.shell"
+            }
+          ]
+        }
+      }
+    },
+    "placeholder": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.navi-cheat",
+          "match": "\\\\<\\w[\\w-]*>"
+        },
+        {
+          "name": "variable.other.placeholder.navi-cheat",
+          "match": "(<)(\\w[\\w-]*)(>)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.variable.begin.navi-cheat"
+            },
+            "2": {
+              "name": "variable.parameter.navi-cheat"
+            },
+            "3": {
+              "name": "punctuation.definition.variable.end.navi-cheat"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

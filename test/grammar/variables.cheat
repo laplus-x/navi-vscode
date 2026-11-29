@@ -1,0 +1,25 @@
+; SYNTAX TEST "source.navi-cheat" "variable lines"
+$ image_id: docker images <x> --- --column 3 --delimiter '\s\s+' --map "grep -q t"
+; <- meta.variable.navi-cheat keyword.control.variable.navi-cheat
+; ^^^^^^^^ variable.parameter.navi-cheat
+;         ^ punctuation.separator.key-value.navi-cheat
+;          ^^^^^^^^^^^^^^^^^^ meta.shell.navi-cheat
+;                         ^ punctuation.definition.variable.begin.navi-cheat
+;                          ^ variable.parameter.navi-cheat
+;                             ^^^ meta.options.navi-cheat punctuation.separator.options.navi-cheat
+;                                 ^^^^^^^^ constant.other.option.navi-cheat
+;                                          ^ constant.numeric.navi-cheat
+;                                                        ^^^^^^^ string.quoted.single.navi-cheat
+;                                                                      ^^^^^^^^^^^ string.quoted.double.navi-cheat
+;                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.shell.navi-cheat
+$ mapped: echo 'a b' \
+  | tr ' ' '\n' --- --multi
+; <- meta.variable.navi-cheat
+;^^^^^^^^^^^^^^ meta.variable.navi-cheat meta.shell.navi-cheat
+;               ^^^ punctuation.separator.options.navi-cheat
+;                   ^^^^^^^ constant.other.option.navi-cheat
+echo after
+; <- meta.command.navi-cheat
+;^^^^^^^^^ - meta.variable.navi-cheat
+$ no colon is a command
+; <- meta.command.navi-cheat
