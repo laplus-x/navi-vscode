@@ -1,9 +1,11 @@
-# Navi Cheatsheets for VS Code（私人套件）
+# Navi Cheatsheets for VS Code
 
 在 VS Code 中編輯 [navi](https://github.com/denisidoro/navi) cheatsheet（`.cheat`、`.cheat.md`）的語言支援。
 
 navi 讀到部分錯誤時不會告訴你：它可能略過一個指令、吃掉一個字元，或停止讀取整個檔案。
 本套件在你編輯時就把這些問題顯示在 Problems 面板。
+
+本專案是非官方的社群專案，與 navi 作者無關。
 
 ## 適合誰
 
@@ -25,9 +27,9 @@ navi 讀到部分錯誤時不會告訴你：它可能略過一個指令、吃掉
 - 不取代 navi CLI，也不是新的 navi 執行引擎。
 - 不是通用的 cheatsheet 管理平台，也不是 Language Server。
 - 不提供給 AI Agent 用的 CLI 或 MCP 驗證工具。
-- 不做存放庫政策檢查（來源標註、機密資料、搜尋品質）。這些屬於 `dotcheats/scripts/validate.sh`。
+- 不做 cheatsheet 存放庫的政策檢查（來源標註、機密資料、搜尋品質）。這類檢查應放在存放 cheatsheet 的存放庫中。
 
-完整範圍：[docs/product.md](docs/product.md)。
+完整範圍：[docs/product.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/product.md)。
 
 ## 與 navi CLI 的關係
 
@@ -36,7 +38,17 @@ navi 讀到部分錯誤時不會告訴你：它可能略過一個指令、吃掉
 
 ## 安裝
 
-需要 [`ni`](https://github.com/antfu/ni) 與 VS Code 1.146 以上。
+本套件不在 VS Code Marketplace 上架。請從原始碼打包成 `.vsix` 後安裝。
+
+需要：VS Code 1.146 以上、Node.js、[Bun](https://bun.sh)、[`ni`](https://github.com/antfu/ni)。
+
+```bash
+git clone https://github.com/laplus-x/navi-vscode.git
+```
+
+```bash
+cd navi-vscode
+```
 
 ```bash
 ni
@@ -50,7 +62,7 @@ nr package
 code --install-extension navi-cheat-0.1.0.vsix
 ```
 
-本套件不發佈到 Marketplace。
+`ni` 會依 `bun.lock` 使用 Bun 安裝相依套件。`nr package` 會先編譯，再以 `vsce` 打包。
 
 ## 使用
 
@@ -77,12 +89,12 @@ $ branch: git branch | awk '{print $NF}'
 - **Warning**：navi 會略過或改寫部分內容，但繼續讀取。
 
 即使遇到 Error，後面的問題仍會繼續回報，讓你一次修完。
-所有診斷代碼：[docs/diagnostics.md](docs/diagnostics.md)。
+所有診斷代碼：[docs/diagnostics.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/diagnostics.md)。
 
 ## 支援的 navi 版本
 
 navi `>=2.24.0`。已比對 2.24.0、2.25.0-beta1 與尚未發行的 main 分支。
-細節：[docs/navi-compatibility.md](docs/navi-compatibility.md)。
+細節：[docs/navi-compatibility.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/navi-compatibility.md)。
 
 ## 已知限制
 
@@ -90,7 +102,21 @@ navi `>=2.24.0`。已比對 2.24.0、2.25.0-beta1 與尚未發行的 main 分支
 - Error 之後的診斷目前沒有標示「navi 不會讀到這裡」。
 - `*.cheat.md` 會以 navi cheatsheet 開啟，不是 Markdown。
 
-完整清單與未決問題：[docs/known-issues.md](docs/known-issues.md)。
+完整清單與未決問題：[docs/known-issues.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/known-issues.md)。
+
+## 回報問題與參與
+
+- 使用問題與回報方式：[SUPPORT.md](https://github.com/laplus-x/navi-vscode/blob/main/SUPPORT.md)
+- 錯誤回報、navi 相容性回報、功能需求：[Issue 表單](https://github.com/laplus-x/navi-vscode/issues/new/choose)
+- 安全漏洞：[SECURITY.md](https://github.com/laplus-x/navi-vscode/blob/main/SECURITY.md)（不要開公開 Issue）
+- 貢獻流程：[CONTRIBUTING.md](https://github.com/laplus-x/navi-vscode/blob/main/CONTRIBUTING.md)
+- 版本變更：[CHANGELOG.md](https://github.com/laplus-x/navi-vscode/blob/main/CHANGELOG.md)
+
+## 授權
+
+尚未選定開源授權（`package.json` 為 `UNLICENSED`）。
+`test/fixtures/navi-2.24.0/` 是 navi 的檔案，依 Apache-2.0 授權。
+狀態見 [docs/public-access.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/public-access.md)。
 
 ## 開發
 
@@ -98,9 +124,9 @@ navi `>=2.24.0`。已比對 2.24.0、2.25.0-beta1 與尚未發行的 main 分支
 nr test
 ```
 
-- 開發與發行流程：[docs/development.md](docs/development.md)
-- 測試策略：[docs/testing.md](docs/testing.md)
-- 架構：[docs/architecture.md](docs/architecture.md)
-- 設計決策：[docs/adr/](docs/adr/README.md)
-- 文件索引：[docs/README.md](docs/README.md)
-- AI Agent 規則：[AGENTS.md](AGENTS.md)
+- 開發與發行流程：[docs/development.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/development.md)
+- 測試策略：[docs/testing.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/testing.md)
+- 架構：[docs/architecture.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/architecture.md)
+- 設計決策：[docs/adr/](https://github.com/laplus-x/navi-vscode/blob/main/docs/adr/README.md)
+- 文件索引：[docs/README.md](https://github.com/laplus-x/navi-vscode/blob/main/docs/README.md)
+- AI Agent 規則：[AGENTS.md](https://github.com/laplus-x/navi-vscode/blob/main/AGENTS.md)

@@ -44,9 +44,28 @@ code --install-extension navi-cheat-0.1.0.vsix
 
 ## 發行
 
-- 套件為私人套件，不發佈到 Marketplace。
+- 不發佈到 VS Code Marketplace（`package.json` 的 `"private": true` 只防止 npm 發佈）。
 - 版本號在 `package.json`（目前 `0.1.0`）。
-- 沒有 CHANGELOG、CI 或正式發行流程。見 [known-issues.md](known-issues.md)。
+- 變更記在 [../CHANGELOG.md](../CHANGELOG.md) 的「未發行」段落。
+- 版本號規則、tag 與發行流程尚未決定。見 [known-issues.md](known-issues.md)。
+
+## 打包注意事項
+
+- `package.json` 沒有 `repository` 欄位，vsce 無法改寫相對連結。
+  因此 `README.md` 與 `CHANGELOG.md` 中的連結必須使用絕對網址（`https://github.com/laplus-x/navi-vscode/blob/main/...`），否則 `nr package` 失敗。
+- `.vscodeignore` 沒有排除 `docs/`、`.github/`、`AGENTS.md`、`SUPPORT.md`、`SECURITY.md`，這些檔案會被打包。見 [public-access.md](public-access.md)。
+
+## CI
+
+`.github/workflows/ci.yml` 在 push 到 `main`、pull request 與手動觸發時執行：
+
+1. 安裝 Node 26、Bun 1.4.4、`@antfu/ni` 30.6.0（只裝在 runner 上）。
+2. `ni --frozen`（等同 `bun install --frozen-lockfile`）。
+3. `nr compile`、`nr test:unit`、`nr test:grammar`。
+4. `xvfb-run -a nr test:integration`（Linux 需要虛擬顯示）。
+5. `nr package --out "$RUNNER_TEMP/navi-cheat.vsix"`：只驗證能打包，不上傳也不發佈。
+
+權限只有 `contents: read`。
 
 ## 支援新 navi 版本
 
@@ -54,4 +73,4 @@ code --install-extension navi-cheat-0.1.0.vsix
 
 ## 更新 navi 2.24.0 測試資料
 
-指令見 [../test/fixtures/navi-2.24.0/README.md](../test/fixtures/navi-2.24.0/README.md)。需要在 `../navi` 有 navi 原始碼。
+指令見 [../test/fixtures/navi-2.24.0/README.md](../test/fixtures/navi-2.24.0/README.md)。需要把 [navi](https://github.com/denisidoro/navi) clone 到本存放庫旁的 `../navi`。

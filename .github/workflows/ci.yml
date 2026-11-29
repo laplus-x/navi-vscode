@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      # Versions match the maintainer's verified local setup (docs/testing.md).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      # The repository uses ni/nr/nlx (CONTRIBUTING.md). Installed on the runner only.
+      - name: Install ni
+        run: npm install --global @antfu/ni@30.6.0
+
+      - name: Install dependencies
+        run: ni --frozen
+
+      - name: Compile
+        run: nr compile
+
+      - name: Unit tests
+        run: nr test:unit
+
+      - name: Grammar tests
+        run: nr test:grammar
+
+      # Downloads VS Code 1.148.0 (pinned in .vscode-test.mjs). Linux needs a virtual display.
+      - name: Integration tests
+        run: xvfb-run -a nr test:integration
+
+      # Verifies that packaging works. The .vsix is not uploaded or published.
+      - name: Package
+        run: nr package --out "$RUNNER_TEMP/navi-cheat.vsix"

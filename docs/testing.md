@@ -35,15 +35,17 @@
 - `vscode-tmgrammar-test` 執行時會顯示 `grammar not found for "source.shell"`。
   語法測試因此不涵蓋 shell 上色；shell 上色只由整合測試驗證。
 - 整合測試只在 VS Code 1.148.0 執行。`engines.vscode` 是 `^1.146.0`，1.146 與 1.147 未測試。
-- 沒有 CI。測試只在本機執行。
+- CI（[development.md](development.md#ci)）只在 Linux 執行。macOS 只有本機結果；Windows 未測試。
+- CI 工作流程尚未在 GitHub 上實際執行過。
 
 ## 最近一次執行結果
 
-2026-11-29 在本機（Node v26.13.0、macOS）執行：
+2026-11-29 在本機（Node v26.13.0、Bun 1.4.4、macOS）執行與 CI 相同的步驟（相依套件安裝除外）：
 
 - `nr compile`：成功。
 - `nr test:unit`：41 通過，0 失敗。
 - `nr test:grammar`：3 個檔案通過（含上述 `source.shell` 提示）。
 - `nr test:integration`：7 通過（VS Code 1.148.0）。
+- `nr package --out <暫存路徑>`：成功（36 個檔案，96.23 KB；含 [public-access.md](public-access.md) 所列的多餘檔案）。
 
 此紀錄只代表當次結果。修改程式後必須重新執行。
