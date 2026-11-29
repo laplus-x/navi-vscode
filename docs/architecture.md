@@ -62,7 +62,7 @@ syntaxes/                 TextMate 語法
 test/grammar/             TextMate 語法斷言（vscode-tmgrammar-test）
 test/fixtures/            測試與 F5 開發視窗用的 cheatsheet
 test/fixtures/navi-2.24.0/ navi v2.24.0 原始 cheatsheet（Apache-2.0）
-images/                   圖示（icon.svg 為原稿，不打包）
+resources/                圖示（icon.svg 為原稿，不打包）
 .vscode/                  F5 啟動與 watch 建置工作
 ```
 

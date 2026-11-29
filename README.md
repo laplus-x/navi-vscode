@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/laplus-x/navi-vscode/main/images/icon.png" alt="Navi Cheatsheets icon" width="128" height="128">
+  <img src="https://raw.githubusercontent.com/laplus-x/navi-vscode/main/resources/icon.png" alt="Navi Cheatsheets icon" width="128" height="128">
 </p>
 
 # Navi Cheatsheets for VS Code

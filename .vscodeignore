@@ -11,4 +11,4 @@ node_modules/**
 bun.lock
 .gitignore
 *.vsix
-images/icon.svg
+resources/icon.svg

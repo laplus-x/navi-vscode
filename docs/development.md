@@ -39,7 +39,7 @@ code --install-extension navi-cheat-0.1.0.vsix
 
 - `nr package` 執行 `vsce package --no-dependencies --allow-missing-repository`。`LICENSE`、`LICENSES/navi-Apache-2.0.txt` 與 `THIRD-PARTY-NOTICES.md` 會進入 `.vsix`（`src/parser.ts` 編譯後的 `out/parser.js` 是 navi 的 Apache-2.0 衍生作品，需附授權文字）。
 - `vscode:prepublish` 會先編譯。
-- `.vscodeignore` 排除原始碼、測試、`node_modules`、`images/icon.svg` 等。
+- `.vscodeignore` 排除原始碼、測試、`node_modules`、`resources/icon.svg` 等。
 - `.vsix` 已列入 `.gitignore`，不進版本控制。
 
 ## 發行
