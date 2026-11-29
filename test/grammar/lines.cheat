@@ -22,7 +22,9 @@ git checkout <branch> 2>/dev/null > out
 cat <log-file> \<escaped>
 ;   ^^^^^^^^^^ variable.other.placeholder.navi-cheat
 ;    ^^^^^^^^ variable.parameter.navi-cheat
-;              ^^^^^^^^^^ constant.character.escape.navi-cheat
+;              ^^^^^^^^^^ variable.other.placeholder.navi-cheat
+;              ^ invalid.illegal.placeholder-escape.navi-cheat
+;                ^^^^^^^ variable.parameter.navi-cheat
  # indented marker is a command
 ;^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.command.navi-cheat
 ;^ - markup.heading.description.navi-cheat

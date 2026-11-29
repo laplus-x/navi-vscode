@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { analyze, splitShellWords } from '../../parser';
 
@@ -190,18 +190,79 @@ describe('grammar', () => {
   });
 });
 
-// Real cheatsheets next to this repo, when present. navi reads all of them without errors.
-describe('analyze: real cheatsheets have no errors', () => {
-  const dirs = ['../navi/tests/cheats', '../navi/docs/examples/cheatsheet', '../dotcheats/cheats'];
-  const files = dirs
-    .map((d) => resolve(ROOT, d))
-    .filter(existsSync)
-    .flatMap((d) => readdirSync(d, { recursive: true, encoding: 'utf8' }).map((f) => join(d, f)))
-    .filter((f) => f.endsWith('.cheat') || f.endsWith('.cheat.md'));
+describe('analyze: navi version range (>=2.24.0)', () => {
+  test('non-ASCII right after #, % or @ crashes 2.24.0 and 2.25.0-beta1', () => {
+    const inputs = ['#中文描述\necho\n', '%中文\n# d\necho\n', '# d\necho\n@é\n', '# nbsp\necho\n', '#　全形\necho\n'];
+    for (const text of inputs) {
+      const d = only(text);
+      assert.equal(d.code, 'multibyte-prefix', text);
+      assert.equal(d.severity, 'error');
+    }
+    assert.match(only('# x\necho\n').message, /U\+00A0/);
+    assert.deepEqual(only('#中文\necho\n').end, 2);
+  });
 
-  test('found some', { skip: files.length === 0 && 'no sibling cheatsheets' }, () => {
+  test('a space after the prefix avoids the crash', () => {
+    assert.deepEqual(codes('% 中文\n# 中文描述\necho x\n@ 中文\n'), []);
+  });
+
+  test('a missing space drops a character in 2.24.0 and 2.25.0-beta1', () => {
+    const description = only('#nospace\necho\n');
+    assert.equal(description.code, 'missing-space');
+    assert.match(description.message, /"ospace"/);
+    assert.deepEqual([description.start, description.end], [0, 2]);
+    assert.match(only('#x\necho\n').message, /not listed/);
+    assert.match(only('%git\n# d\necho\n').message, /tags as "it"/);
+    assert.match(only('# d\necho\n@git\n').message, /dependency as "it"/);
+  });
+
+  test('tabs and repeated spaces after the prefix are fine', () => {
+    assert.deepEqual(codes('%\tt\n#  d\necho\n#\n'), []);
+  });
+
+  test('same tags and description: 2.24.0 drops the second command', () => {
+    const d = only('% t\n# d\necho 1\n# d\necho 2\n');
+    assert.equal(d.code, 'duplicate-description');
+    assert.equal(d.line, 4);
+    assert.match(d.message, /navi 2\.24\.0 drops this command; 2\.25\.0-beta1 and later list both/);
+  });
+
+  test('identical entries are dropped by every release', () => {
+    assert.match(only('% t\n# d\necho 1\n# d\necho 1\n').message, /does not list it again/);
+  });
+
+  test('the same description under other tags is not a duplicate', () => {
+    assert.deepEqual(codes('% a\n# d\necho 1\n% b\n# d\necho 1\n'), []);
+  });
+
+  test('a reused description under the same tags is dropped by 2.24.0', () => {
+    const d = only('% t\n# d\necho 1\n$ a: ls\necho 2\n');
+    assert.equal(d.code, 'reused-description');
+    assert.match(d.message, /navi 2\.24\.0 drops it/);
+  });
+});
+
+describe('analyze: every problem is reported', () => {
+  test('options after an invalid number are still checked', () => {
+    assert.deepEqual(codes('# d\nx\n$ a: ls --- --column z --headers 999 --bogus 1\n'),
+      ['2:invalid-number', '2:invalid-number', '2:unknown-option']);
+  });
+
+  test('lines after an error that stops navi are still checked', () => {
+    assert.deepEqual(codes('# d\nx\n$ a: ls --- --column z\n$ b: ls --- --colum 1\necho y\n'),
+      ['2:invalid-number', '3:unknown-option', '4:reused-description']);
+  });
+});
+
+// Unmodified copies of navi 2.24.0's own cheatsheets; navi reads all of them without stopping.
+describe('analyze: navi 2.24.0 cheatsheets have no errors', () => {
+  const dir = join(ROOT, 'test/fixtures/navi-2.24.0');
+  const files = readdirSync(dir).filter((f) => f.endsWith('.cheat'));
+
+  test('all files', () => {
+    assert.ok(files.length >= 6);
     for (const f of files) {
-      const errors = analyze(readFileSync(f, 'utf8')).diagnostics.filter((d) => d.severity === 'error');
+      const errors = analyze(readFileSync(join(dir, f), 'utf8')).diagnostics.filter((d) => d.severity === 'error');
       assert.deepEqual(errors, [], f);
     }
   });

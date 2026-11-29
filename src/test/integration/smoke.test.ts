@@ -51,6 +51,22 @@ suite('navi-cheat extension', () => {
     assert.deepEqual(ranges.map((r) => [r.start, r.end]).sort(), [[0, 7], [3, 5]]);
   });
 
+  // Uses VS Code's own shell grammar. vscode-textmate loads it only if the grammar reaches
+  // source.shell through `patterns` (see the shell-dependency rule).
+  test('commands get shell highlighting with placeholders inside strings', async () => {
+    type Token = { c: string; t: string };
+    const tokens = await vscode.commands.executeCommand<Token[]>(
+      '_workbench.captureSyntaxTokens', vscode.Uri.file(path.join(FIXTURES, 'shell.cheat')));
+    const scopesOf = (text: string) => tokens.filter((t) => t.c === text).map((t) => t.t);
+
+    assert.match(scopesOf('echo')[0], /support\.function\.builtin\.shell/);
+    assert.match(scopesOf('name')[0], /string\.quoted\.double\.shell.*variable\.parameter\.navi-cheat/);
+    const description = tokens.find((t) => t.c.includes('still a description'));
+    assert.ok(description, JSON.stringify(tokens));
+    assert.match(description.t, /markup\.heading\.description\.navi-cheat/);
+    assert.doesNotMatch(description.t, /string/);
+  });
+
   test('toggle line comment inserts ";", not "#"', async () => {
     const doc = await vscode.workspace.openTextDocument({ language: 'navi-cheat', content: 'echo hi\n' });
     const editor = await vscode.window.showTextDocument(doc);
