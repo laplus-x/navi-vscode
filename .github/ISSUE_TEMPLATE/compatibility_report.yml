@@ -1,0 +1,66 @@
+name: navi 相容性回報
+description: 擴充套件的診斷與 navi CLI 的實際行為不一致。
+title: "[Compat] "
+labels: ["compatibility", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本擴充套件支援 navi `>=2.24.0`，已比對 2.24.0、2.25.0-beta1 與 main 分支 commit `7cc5d42`。
+        細節見 [navi 版本相容性](https://github.com/laplus-x/navi-vscode/blob/main/docs/navi-compatibility.md)。
+
+        **不要上傳機密或私人資料**。請縮減成最小範例並替換敏感內容。
+  - type: dropdown
+    id: navi-version
+    attributes:
+      label: navi 版本
+      description: 執行 `navi --version` 的結果。
+      options:
+        - 2.24.0
+        - 2.25.0-beta1
+        - main 分支（未發行，請在下方註明 commit）
+        - 2.24.0 之後的其他版本（尚未比對，請在下方註明）
+        - 早於 2.24.0（不在支援範圍）
+    validations:
+      required: true
+  - type: input
+    id: navi-version-detail
+    attributes:
+      label: navi 版本細節
+      description: 選擇 main 或其他版本時，填入 `navi --version` 完整輸出或 commit。
+  - type: input
+    id: extension-version
+    attributes:
+      label: 擴充套件版本
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: cheat
+    attributes:
+      label: 最小 `.cheat` 範例
+      description: 能重現差異的最少內容。不要貼上機密。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: navi-result
+    attributes:
+      label: navi CLI 的結果
+      description: navi 實際的行為。例如是否列出該指令、描述顯示為何、是否當掉、終端機輸出。
+    validations:
+      required: true
+  - type: textarea
+    id: extension-result
+    attributes:
+      label: 擴充套件的診斷結果
+      description: Problems 面板中的嚴重度、代碼（如 `missing-space`）、訊息與行號；沒有診斷也請註明。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現步驟
+      description: 包含你執行的 navi 指令，例如 `navi --path ./example.cheat`。
+    validations:
+      required: true

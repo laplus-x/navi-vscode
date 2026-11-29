@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用問題與自我檢查
+    url: https://github.com/laplus-x/navi-vscode/blob/main/SUPPORT.md
+    about: 回報前請先看支援說明與已知限制。
+  - name: 回報安全漏洞
+    url: https://github.com/laplus-x/navi-vscode/security/advisories/new
+    about: 請私下回報，不要開公開 Issue。
+  - name: navi CLI 本身的問題
+    url: https://github.com/denisidoro/navi/issues
+    about: 與本擴充套件無關的 navi 問題，請回報到 navi 專案。

@@ -1,0 +1,39 @@
+name: 功能需求
+description: 提出新功能或改進建議。
+title: "[Feature] "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        送出需求不代表會被核准或實作。請先閱讀 [產品範圍](https://github.com/laplus-x/navi-vscode/blob/main/docs/product.md)。
+
+        以下不在範圍內：取代 navi CLI、新的 navi 執行引擎、通用的 cheatsheet 管理平台、通用 Language Server、給 AI Agent 用的 CLI 或 MCP 驗證工具。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解決的問題
+      description: 目前遇到什麼困難？
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: 使用情境
+      description: 在什麼情況下會用到？
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期行為
+      description: 希望擴充套件怎麼做？可以附上 `.cheat` 範例。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 目前的替代做法
+      description: 現在怎麼處理？沒有的話請寫「無」。
+    validations:
+      required: true

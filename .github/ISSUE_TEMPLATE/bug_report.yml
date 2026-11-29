@@ -1,0 +1,81 @@
+name: 錯誤回報
+description: 擴充套件當掉，或上色、折疊、診斷不正確。
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝回報。送出前請先看 [SUPPORT.md](https://github.com/laplus-x/navi-vscode/blob/main/SUPPORT.md) 與 [已知限制](https://github.com/laplus-x/navi-vscode/blob/main/docs/known-issues.md)。
+
+        **不要上傳機密或私人資料**：密碼、API key、token、SSH 金鑰、主機名稱、公司內部的 cheatsheet 原文。請縮減成最小範例並替換敏感內容。
+
+        如果擴充套件的診斷與 navi CLI 實際行為不一致，請改用「navi 相容性回報」。安全漏洞請見 [SECURITY.md](https://github.com/laplus-x/navi-vscode/blob/main/SECURITY.md)，不要開公開 Issue。
+  - type: input
+    id: extension-version
+    attributes:
+      label: 擴充套件版本
+      description: VS Code 擴充功能面板中的版本，或安裝的 `.vsix` 檔名 / commit。
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code 版本
+      description: 「說明 > 關於」中的版本。
+      placeholder: 1.148.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 作業系統
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 問題說明
+      description: 發生了什麼問題？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現步驟
+      placeholder: |
+        1. 開啟 `example.cheat`
+        2. 輸入 ...
+        3. 查看 Problems 面板
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 預期行為
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 實際行為
+      description: 例如診斷代碼、訊息、行號，或上色錯誤的位置。
+    validations:
+      required: true
+  - type: textarea
+    id: cheat
+    attributes:
+      label: 最小 `.cheat` 範例（如適用）
+      description: 能重現問題的最少內容。不要貼上機密。
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: 錯誤訊息或截圖（如適用）
+      description: 例如「說明 > 切換開發人員工具」主控台中的錯誤。截圖前請遮蓋敏感資訊。

@@ -72,4 +72,4 @@ $ col: ls --- --column x   ← invalid-number（Error）
 ## 不檢查的項目
 
 - 不同檔案之間的重複項目（navi 會在同一次執行中跨檔案去重）。
-- 存放庫政策（來源標註、機密、搜尋品質）。屬於 `dotcheats/scripts/validate.sh`。
+- cheatsheet 存放庫的政策（來源標註、機密、搜尋品質）。見 [product.md](product.md#不包含的範圍)。

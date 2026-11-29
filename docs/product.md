@@ -13,7 +13,7 @@ navi 讀到部分錯誤時不會提示使用者，只會略過內容或停止讀
 - 自己撰寫或維護 navi cheatsheet 的開發者。
 - 使用 navi 2.24.0 以上版本的使用者（見 [navi-compatibility.md](navi-compatibility.md)）。
 
-本套件是私人套件（`package.json` 中 `"private": true`），不發佈到 Marketplace。
+本套件不發佈到 VS Code Marketplace，使用者自行打包 `.vsix` 安裝。`package.json` 目前標示 `"private": true`（只影響 npm 發佈）。
 
 ## 包含的範圍
 
@@ -35,7 +35,7 @@ navi 讀到部分錯誤時不會提示使用者，只會略過內容或停止讀
 - 通用的 cheatsheet 管理平台。
 - 通用的 Language Server（LSP）。
 - 給 AI Agent 用的 CLI 或 MCP 驗證工具。
-- 存放庫政策檢查（來源標註、機密資料、搜尋品質）。這些檢查屬於 `dotcheats/scripts/validate.sh`，不屬於本專案。
+- cheatsheet 存放庫的政策檢查（來源標註、機密資料、搜尋品質）。這類檢查屬於存放 cheatsheet 的存放庫（維護者使用自己的私人存放庫），不屬於本專案。
 - 上述「包含的範圍」以外的功能。
 
 新增功能前，必須先更新本文件並取得核准。見 [../AGENTS.md](../AGENTS.md)。

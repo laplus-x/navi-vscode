@@ -14,11 +14,16 @@
 | 開發、打包與發行流程 | [development.md](development.md) |
 | 架構決策紀錄（ADR） | [adr/](adr/README.md) |
 | 已知限制、實作與決策衝突、未決問題 | [known-issues.md](known-issues.md) |
+| 公開存取準備、風險、GitHub 手動設定 | [public-access.md](public-access.md) |
 
 其他入口：
 
 - 使用者指南：[../README.md](../README.md)
 - AI Agent 規則：[../AGENTS.md](../AGENTS.md)
+- 貢獻流程：[../CONTRIBUTING.md](../CONTRIBUTING.md)
+- 支援與回報：[../SUPPORT.md](../SUPPORT.md)
+- 安全漏洞回報：[../SECURITY.md](../SECURITY.md)
+- 版本變更：[../CHANGELOG.md](../CHANGELOG.md)
 - navi 2.24.0 測試資料來源：[../test/fixtures/navi-2.24.0/README.md](../test/fixtures/navi-2.24.0/README.md)
 
 ## 狀態用語
