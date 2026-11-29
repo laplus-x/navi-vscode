@@ -53,7 +53,7 @@ code --install-extension navi-cheat-0.1.0.vsix
 
 - `package.json` 沒有 `repository` 欄位，vsce 無法改寫相對連結。
   因此 `README.md` 與 `CHANGELOG.md` 中的連結必須使用絕對網址（`https://github.com/laplus-x/navi-vscode/blob/main/...`），否則 `nr package` 失敗。
-- `.vscodeignore` 沒有排除 `docs/`、`.github/`、`AGENTS.md`、`SUPPORT.md`、`SECURITY.md`，這些檔案會被打包。見 [public-access.md](public-access.md)。
+- `.vscodeignore` 排除 `docs/`、`.github/`、`.husky/`、`.deja/`、`AGENTS.md`、`SUPPORT.md`、`SECURITY.md`、`commitlint.config.mjs`。見 [public-access.md](public-access.md)。
 
 ## CI
 

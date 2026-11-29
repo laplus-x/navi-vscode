@@ -46,6 +46,6 @@
 - `nr test:unit`：41 通過，0 失敗。
 - `nr test:grammar`：3 個檔案通過（含上述 `source.shell` 提示）。
 - `nr test:integration`：7 通過（VS Code 1.148.0）。
-- `nr package --out <暫存路徑>`：成功（36 個檔案，96.23 KB；含 [public-access.md](public-access.md) 所列的多餘檔案）。
+- `nr package --out <暫存路徑>`：成功（見 [public-access.md](public-access.md)）。
 
 此紀錄只代表當次結果。修改程式後必須重新執行。

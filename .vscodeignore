@@ -12,3 +12,11 @@ bun.lock
 .gitignore
 *.vsix
 resources/icon.svg
+.deja/**
+.husky/**
+.github/**
+docs/**
+AGENTS.md
+SECURITY.md
+SUPPORT.md
+commitlint.config.mjs

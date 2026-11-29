@@ -21,7 +21,7 @@
 | 授權 | 已選定 MIT；第三方項目待查證 | 見下方 |
 | 圖示 | **需核准** | 見下方 |
 | Git 歷史中的個人資料 | **需核准** | 見下方 |
-| `.vscodeignore` | 未完成，需核准 | 見下方 |
+| `.vscodeignore` | 完成 | 見下方 |
 | 標籤、分支保護、安全設定 | 需手動設定 | 見下方 |
 
 ## 阻擋項目與需要核准的風險
@@ -47,22 +47,11 @@
   - 維護者自行改寫歷史（`git filter-repo` 等）後再推送；必須在推送到公開存放庫之前完成。
   - 之後的 commit 改用 GitHub 的 `noreply` email。
 
-### 4. `.vscodeignore` 打包多餘檔案（需核准）
+### 4. `.vscodeignore` 打包多餘檔案（已處理）
 
-本機打包的 `.vsix` 包含 `docs/`、`.github/`、`AGENTS.md`、`SUPPORT.md`、`SECURITY.md`，
-以及未納入版本控制的本機檔案 `.deja/live_rules.jsonl`。
-`.vscodeignore` 屬於打包設定，本次未修改。建議加入：
-
-```text
-docs/**
-.github/**
-.deja/**
-AGENTS.md
-SUPPORT.md
-SECURITY.md
-```
-
-`.deja/` 也建議加入 `.gitignore`，避免誤提交。
+`.vscodeignore` 已排除 `.deja/`、`.husky/`、`.github/`、`docs/`、`AGENTS.md`、`SECURITY.md`、`SUPPORT.md`、`commitlint.config.mjs`。
+`.deja/` 是未納入版本控制的本機檔案，原本會被打包進 `.vsix`。
+`.deja/` 是否加入 `.gitignore` 尚未決定。
 
 ### 5. 其他
 
